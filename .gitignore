@@ -1,0 +1,18 @@
+# Local development
+.DS_Store
+Thumbs.db
+*.log
+
+# Editor and tooling
+.vscode/
+.idea/
+
+# Bun / Node generated files
+node_modules/
+.bun/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
