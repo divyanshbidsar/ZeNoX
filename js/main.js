@@ -1,7 +1,7 @@
 // ---- Things you can change -------------------------------------------
 // When the installer is ready, put the file in a "downloads" folder next to
 // index.html and write its path here, e.g. "downloads/zenox.exe".
-var INSTALLER = "";
+var INSTALLER = "downloads/ZeNoX.exe";
 // Song played by the top-bar button (the file itself goes in audio/ambient.mp3).
 // ----------------------------------------------------------------------
 (function () {
@@ -152,7 +152,6 @@ var INSTALLER = "";
   var places = [
     ["Home", "#top"],
     ["Features", "#features"],
-    ["See it in action", "#in-action"],
     ["How it works", "#how-it-works"],
     ["Technology", "#technology"],
     ["Download", "#download"],
@@ -1805,21 +1804,33 @@ var INSTALLER = "";
   onScroll();
 
   // Download button.
-  var btn = document.getElementById("download-btn"),
-    note = document.getElementById("installer-note");
-  if (INSTALLER) {
-    btn.href = INSTALLER;
-    btn.setAttribute("download", "");
-    note.textContent = "Windows 10 / Windows 11 (64-bit)";
-  } else {
-    btn.addEventListener("click", function (e) {
-      e.preventDefault();
-      note.classList.add("flash");
-      setTimeout(function () {
-        note.classList.remove("flash");
-      }, 1200);
+  document.querySelectorAll(".download-option").forEach(function (card) {
+    var variants = Array.from(card.querySelectorAll(".download-variants a"));
+    var button = card.querySelector(".variant-download");
+    if (!button || !variants.length) return;
+    function select(link) {
+      variants.forEach(function (item) {
+        item.classList.toggle("selected", item === link);
+        item.setAttribute("aria-current", item === link ? "true" : "false");
+      });
+    }
+    select(variants[0]);
+    variants.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        event.preventDefault();
+        select(link);
+      });
     });
-  }
+    button.addEventListener("click", function () {
+      var selected = card.querySelector(".selected");
+      if (selected) {
+        var link = document.createElement("a");
+        link.href = selected.href;
+        link.download = "";
+        link.click();
+      }
+    });
+  });
 
   // Song: one play/pause button in the top bar (audio/ambient.mp3).
   var audio = document.getElementById("song-audio");

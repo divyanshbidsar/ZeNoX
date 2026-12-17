@@ -1385,3 +1385,132 @@ code {
     animation: none;
   }
 }
+.download-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.download-option {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 22px;
+}
+.download-option h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 18px; }
+.download-option h3 svg { width: 24px; height: 24px; }
+.download-variants { display: flex; gap: 10px; flex-wrap: wrap; }
+.download-variants a {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+}
+.download-variants a[href]:hover { border-color: var(--accent); }
+.download-variants [aria-disabled] { opacity: .65; }
+.z-variant {
+  color: #fff;
+  font: italic bold 32px/1 monospace;
+  border-block: 3px solid #fff;
+}
+.z-variant.blue { color: #6375ff; }
+.z-variant.red { color: #ff5151; }
+.z-variant.green { color: #64d889; }
+.coming-soon { border: 1px solid var(--line); padding: 12px; text-align: center; }
+@media (max-width: 760px) {
+  .download-options { grid-template-columns: 1fr; }
+}
+
+.download-option h3 {
+  flex-direction: column;
+  text-align: center;
+  gap: 12px;
+}
+.download-option h3 svg { width: 72px; height: 72px; color: #fff; }
+.platform-wordmark {
+  height: 72px;
+  display: grid;
+  place-items: center;
+  font: bold 30px/1 sans-serif;
+}
+.amd-mark { color: #ef4545; }
+.intel-mark { color: #45a9f5; }
+.download-variants { justify-content: center; }
+.download-variants a,
+.download-variants a[href]:hover,
+.download-variants a.selected {
+  border: 0;
+  text-decoration: none;
+}
+.download-variants a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.z-variant, .z-variant.blue, .z-variant.red, .z-variant.green {
+  position: relative;
+  display: block;
+  width: 52px;
+  height: 47px;
+  font-size: 0;
+  border: 0;
+  color: var(--white);
+  background: transparent;
+}
+.z-variant .z-slash { fill: var(--slash-color, currentColor); }
+.z-variant.blue { --slash-color: #6375ff; }
+.z-variant.red { --slash-color: #ff5151; }
+.z-variant.green { --slash-color: #64d889; }
+.variant-download { margin-top: auto; }
+.download-option .download-variants { margin-bottom: 18px; }
+.download-option .hardware-label { min-height: 42px; }
+.download-option .btn:disabled { background: var(--btn2); color: var(--head); cursor: default; }
+.variant-download.btn-primary {
+  position: relative;
+  background: #565ff0;
+  color: #fff;
+  transition: transform 180ms ease;
+}
+.variant-download.btn-primary:hover,
+.variant-download.btn-primary:focus-visible {
+  background: #565ff0;
+  color: #fff;
+  transform: scale(.96);
+}
+.variant-download .download-hover-icon {
+  position: absolute;
+  right: 18px;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  transform: translateX(-6px) scale(.8);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+.variant-download:hover .download-hover-icon,
+.variant-download:focus-visible .download-hover-icon {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .variant-download.btn-primary, .variant-download .download-hover-icon { transition: none; }
+  .variant-download.btn-primary:hover, .variant-download.btn-primary:focus-visible { transform: none; }
+}
+.hardware-label { text-align: center; font-size: 14px; margin: 0 0 20px; }
+.cpu-label { color: #fff; }
+[data-mode="light"] .cpu-label { color: var(--white); }
+.amd-label { color: #ef4545; }
+.intel-label { color: #45a9f5; }
+.linux-download {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 32px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+.linux-brand { display: flex; align-items: center; gap: 24px; }
+.linux-brand h3, .linux-download p { margin: 0; }
+.linux-penguin { width: 72px; height: 80px; flex-shrink: 0; }
+@media (max-width: 480px) {
+  .linux-download { flex-direction: column; text-align: center; padding: 24px; }
+}
